@@ -57,7 +57,7 @@ export default function Cart() {
                   <button type="button" onClick={() => setQty(l.slug, l.colour.id, l.size, l.qty - 1)} aria-label="قلّل">
                     −
                   </button>
-                  <span aria-live="polite">{l.qty}</span>
+                  <span key={l.qty} className="qty__n" aria-live="polite">{l.qty}</span>
                   <button type="button" onClick={() => setQty(l.slug, l.colour.id, l.size, l.qty + 1)} aria-label="زوّد">
                     +
                   </button>
