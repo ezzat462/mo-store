@@ -29,6 +29,7 @@ export default function Home() {
         </picture>
 
         <div className="hero__copy">
+          <p className="hero__eyebrow">محل MO · الجلاتمة</p>
           <h1 className="hero__h">ستايل مش محتاج كلام</h1>
           <p className="hero__sub">
             هوديز وسويت شيرت وجاكيتات وسنيكرز، كل قطعة اختارناها بإيد من مخزون المحل.
@@ -141,7 +142,7 @@ export default function Home() {
               <span>ابعت الطلب على واتساب وهنأكده معاك</span>
             </li>
           </ol>
-          <Link className="btn btn--accent" to="/shop">
+          <Link className="btn btn--light" to="/shop">
             ابدأ من هنا
           </Link>
         </div>
