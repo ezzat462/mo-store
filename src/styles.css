@@ -392,46 +392,27 @@ h3 {
 /* ---------- hero ---------- */
 
 .hero {
-  position: relative;
   background: var(--ink);
   padding: 22px 18px 8px;
 }
 
 .hero__media {
-  position: relative;
   display: block;
   border-radius: 24px;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 2;
   background: var(--paper);
-}
-
-.hero__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.92) 0%,
-    rgba(0, 0, 0, 0.65) 45%,
-    rgba(0, 0, 0, 0.25) 70%,
-    rgba(0, 0, 0, 0) 85%
-  );
 }
 
 .hero__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center 30%;
 }
 
 .hero__copy {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 8px;
-  z-index: 2;
-  padding: 0 20px 22px;
+  padding: 20px 2px 8px;
 }
 
 .hero__eyebrow {
@@ -440,9 +421,8 @@ h3 {
   gap: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: #fff;
+  color: var(--accent);
   margin: 0 0 10px;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
 }
 
 .hero__eyebrow::before {
@@ -454,24 +434,17 @@ h3 {
 }
 
 .hero__h {
-  font-size: clamp(28px, 8.4vw, 58px);
+  font-size: clamp(30px, 9vw, 58px);
   line-height: 1.15;
   margin-bottom: 12px;
-  color: #fff;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
 }
 
 .hero__sub {
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--muted);
   font-size: 15.5px;
   line-height: 1.65;
   margin: 0 0 20px;
   max-width: 42ch;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
 }
 
 .hero__cta {
@@ -482,11 +455,6 @@ h3 {
 
 .hero__cta .btn {
   flex: 1 1 46%;
-}
-
-.hero__copy .btn--ghost {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.6);
 }
 
 /* ---------- sections ---------- */
@@ -1567,37 +1535,13 @@ h3 {
     border-radius: 28px;
   }
 
-  .hero__media::after {
-    display: none;
-  }
-
   .hero__copy {
     grid-column: 1;
-    position: static;
     padding: 0;
-  }
-
-  .hero__eyebrow {
-    color: var(--accent);
-    text-shadow: none;
-  }
-
-  .hero__h {
-    color: var(--text);
-    text-shadow: none;
   }
 
   .hero__sub {
     font-size: 17px;
-    color: var(--muted);
-    display: block;
-    overflow: visible;
-    text-shadow: none;
-  }
-
-  .hero__copy .btn--ghost {
-    color: var(--text);
-    border-color: #d5cfc0;
   }
 
   .sec {
