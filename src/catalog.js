@@ -27,7 +27,7 @@ export const products = [
     desc:
       "هودي بقبعة وكيسة قدام، قصته واسعة على الجسم مش ضيقة. القماش تقيل فبيقع مظبوط ومش بيلزق. متوفر بخمسة ألوان.",
     sizes: garmentSizes,
-    price: null,
+    price: 550,
     new: true,
     colours: [
       { id: "grey", name: "رمادي غامق", hex: "#5b5b5b", photo: img("hoodie-pullover-grey") },
@@ -45,7 +45,7 @@ export const products = [
     desc:
       "هودي بسحاب كامل وجيوب على الجنب، قصته نضيفة على الجسم. ينفع فوق تيشيرت في الجو المتوسط.",
     sizes: garmentSizes,
-    price: null,
+    price: 550,
     new: true,
     colours: [
       { id: "black", name: "أسود", hex: "#171717", photo: img("hoodie-zip-black") },
@@ -61,7 +61,7 @@ export const products = [
     desc:
       "سويت شيرت رقبة دائرية بأكتاف مسدولة، بيستحمل الغسيل وبيفضل شكله. أسهل قطعة تلبسها كل يوم.",
     sizes: garmentSizes,
-    price: null,
+    price: 400,
     new: true,
     colours: [
       { id: "black", name: "أسود", hex: "#141414", photo: img("crew-black") },
@@ -80,7 +80,7 @@ export const products = [
     desc:
       "سويت شيرت من A|X Armani Exchange بحروف مطبوعة كبيرة على الصدر. متوفر بتلات ألوان، والصور بتوريك التلاتة مع بعض.",
     sizes: garmentSizes,
-    price: null,
+    price: 500,
     new: true,
     colours: [
       { id: "teal", name: "تيل", hex: "#1c6f7a", photo: img("ax-crew-group") },
@@ -96,7 +96,7 @@ export const products = [
     desc:
       "هودي كورداروي بخطوط لون عريضة على الصدر، قماش دافي وثقيل شوية. قطعة الشتا اللي بتلفت النظر.",
     sizes: garmentSizes,
-    price: null,
+    price: 600,
     new: true,
     colours: [
       { id: "tan", name: "بيج", hex: "#b8a184", photo: img("cord-tan") },
@@ -111,7 +111,7 @@ export const products = [
     desc:
       "جاكيت بومبر بياقة وسحاب وجيوب، قصة كلاسيك على الجسم. ينفع على هودي أو سويت شيرت في الشتا.",
     sizes: garmentSizes,
-    price: null,
+    price: 850,
     new: true,
     colours: [
       { id: "wine", name: "نبيتي", hex: "#6b2b3a", photo: img("bomber-wine") },
@@ -131,7 +131,7 @@ export const products = [
     desc:
       "بافر بقبعة وسحاب، مبطن وحابس الحرارة. تقيل في الدفا وخفيض في الوزن.",
     sizes: garmentSizes,
-    price: null,
+    price: 950,
     new: true,
     colours: [
       { id: "black", name: "أسود", hex: "#1a1a1a", photo: img("puffer-black") },
@@ -147,7 +147,7 @@ export const products = [
     desc:
       "adidas Samba بالجلد والنعل البني، مقاس مظبوط. بيمشي مع جينز وبنطلون قماش.",
     sizes: shoeSizes,
-    price: null,
+    price: 850,
     new: true,
     colours: [
       { id: "white", name: "أبيض / أسود", hex: "#f2f2f2", photo: img("samba-side") },
@@ -165,7 +165,7 @@ export const products = [
     desc:
       "adidas Ultraboost بنعل Boost، مريح لو بتقف أو بتمشي كتير. متوفر بتلات ألوان.",
     sizes: shoeSizes,
-    price: null,
+    price: 1100,
     new: true,
     colours: [
       { id: "black", name: "أسود / أزرق", hex: "#141414", photo: img("boost-black") },
@@ -181,7 +181,7 @@ export const products = [
     desc:
       "كابات بألوان مختلفة وأحزمة جلد، موجودة في المحل. اسأل على المتاح.",
     sizes: [],
-    price: null,
+    price: 150,
     new: false,
     colours: [
       { id: "mix", name: "ألوان مختلفة", hex: "#333333", photo: img("store-shelf") },
