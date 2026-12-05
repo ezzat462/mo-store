@@ -412,9 +412,10 @@ h3 {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(0, 0, 0, 0.88) 0%,
-    rgba(0, 0, 0, 0.5) 42%,
-    rgba(0, 0, 0, 0) 68%
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.65) 45%,
+    rgba(0, 0, 0, 0.25) 70%,
+    rgba(0, 0, 0, 0) 85%
   );
 }
 
@@ -441,6 +442,7 @@ h3 {
   font-weight: 700;
   color: #fff;
   margin: 0 0 10px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
 }
 
 .hero__eyebrow::before {
@@ -452,10 +454,11 @@ h3 {
 }
 
 .hero__h {
-  font-size: clamp(30px, 9vw, 58px);
+  font-size: clamp(28px, 8.4vw, 58px);
   line-height: 1.15;
   margin-bottom: 12px;
   color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
 }
 
 .hero__sub {
@@ -464,6 +467,11 @@ h3 {
   line-height: 1.65;
   margin: 0 0 20px;
   max-width: 42ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
 }
 
 .hero__cta {
@@ -1571,15 +1579,20 @@ h3 {
 
   .hero__eyebrow {
     color: var(--accent);
+    text-shadow: none;
   }
 
   .hero__h {
     color: var(--text);
+    text-shadow: none;
   }
 
   .hero__sub {
     font-size: 17px;
     color: var(--muted);
+    display: block;
+    overflow: visible;
+    text-shadow: none;
   }
 
   .hero__copy .btn--ghost {
