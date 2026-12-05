@@ -17,6 +17,32 @@ function ScrollTop() {
   return null;
 }
 
+// أقسام الصفحة بتطلع تدريجياً وانت بتنزل لتحت. الكلاس بيتضاف من الجافاسكريبت
+// بس، فلو الجافاسكريبت أو الـ observer مشتغلش، الصفحة بتفضل باينة عادي.
+function Reveal() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof IntersectionObserver === "undefined") return;
+    const els = Array.from(document.querySelectorAll("main .sec, main .hero"));
+    els.forEach((el) => el.classList.add("reveal"));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
+  return null;
+}
+
 function NotFound() {
   return (
     <div className="wrap page">
@@ -33,6 +59,7 @@ export default function App() {
   return (
     <>
       <ScrollTop />
+      <Reveal />
       <Header />
       <main id="main">
         <Routes>
