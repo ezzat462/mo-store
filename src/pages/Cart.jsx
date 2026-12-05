@@ -28,7 +28,7 @@ export default function Cart() {
 
       <ul className="lines">
         {lines.map((l) => (
-          <li key={`${l.slug}-${l.colour}-${l.size}`} className="line">
+          <li key={`${l.slug}-${l.colour.id}-${l.size}`} className="line">
             <Link to={`/p/${l.slug}`} className="line__media">
               <img
                 src={l.colour.photo.srcset.split(",")[0].trim().split(" ")[0]}
@@ -54,15 +54,15 @@ export default function Cart() {
 
               <div className="line__row">
                 <div className="qty" role="group" aria-label={`كمية ${l.product.name}`}>
-                  <button type="button" onClick={() => setQty(l.slug, l.colour, l.size, l.qty - 1)} aria-label="قلّل">
+                  <button type="button" onClick={() => setQty(l.slug, l.colour.id, l.size, l.qty - 1)} aria-label="قلّل">
                     −
                   </button>
                   <span aria-live="polite">{l.qty}</span>
-                  <button type="button" onClick={() => setQty(l.slug, l.colour, l.size, l.qty + 1)} aria-label="زوّد">
+                  <button type="button" onClick={() => setQty(l.slug, l.colour.id, l.size, l.qty + 1)} aria-label="زوّد">
                     +
                   </button>
                 </div>
-                <button type="button" className="line__del" onClick={() => remove(l.slug, l.colour, l.size)}>
+                <button type="button" className="line__del" onClick={() => remove(l.slug, l.colour.id, l.size)}>
                   شيلها
                 </button>
               </div>

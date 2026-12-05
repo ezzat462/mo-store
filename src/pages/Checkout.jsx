@@ -143,7 +143,7 @@ export default function Checkout() {
           <h2 className="h3">طلبك</h2>
           <ul>
             {lines.map((l) => (
-              <li key={`${l.slug}-${l.colour}-${l.size}`}>
+              <li key={`${l.slug}-${l.colour.id}-${l.size}`}>
                 <span>
                   {l.product.name} — {l.colour.name}
                   {l.size && l.size !== "-" ? ` — ${l.size}` : ""} × {l.qty}
