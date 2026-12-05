@@ -392,16 +392,30 @@ h3 {
 /* ---------- hero ---------- */
 
 .hero {
+  position: relative;
   background: var(--ink);
   padding: 22px 18px 8px;
 }
 
 .hero__media {
+  position: relative;
   display: block;
   border-radius: 24px;
   overflow: hidden;
   aspect-ratio: 4 / 5;
   background: var(--paper);
+}
+
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.5) 42%,
+    rgba(0, 0, 0, 0) 68%
+  );
 }
 
 .hero__media img {
@@ -412,7 +426,11 @@ h3 {
 }
 
 .hero__copy {
-  padding: 20px 2px 8px;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 8px;
+  z-index: 2;
+  padding: 0 20px 22px;
 }
 
 .hero__eyebrow {
@@ -421,7 +439,7 @@ h3 {
   gap: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--accent);
+  color: #fff;
   margin: 0 0 10px;
 }
 
@@ -437,10 +455,11 @@ h3 {
   font-size: clamp(30px, 9vw, 58px);
   line-height: 1.15;
   margin-bottom: 12px;
+  color: #fff;
 }
 
 .hero__sub {
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.88);
   font-size: 15.5px;
   line-height: 1.65;
   margin: 0 0 20px;
@@ -455,6 +474,11 @@ h3 {
 
 .hero__cta .btn {
   flex: 1 1 46%;
+}
+
+.hero__copy .btn--ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
 }
 
 /* ---------- sections ---------- */
@@ -1535,13 +1559,32 @@ h3 {
     border-radius: 28px;
   }
 
+  .hero__media::after {
+    display: none;
+  }
+
   .hero__copy {
     grid-column: 1;
+    position: static;
     padding: 0;
+  }
+
+  .hero__eyebrow {
+    color: var(--accent);
+  }
+
+  .hero__h {
+    color: var(--text);
   }
 
   .hero__sub {
     font-size: 17px;
+    color: var(--muted);
+  }
+
+  .hero__copy .btn--ghost {
+    color: var(--text);
+    border-color: #d5cfc0;
   }
 
   .sec {
