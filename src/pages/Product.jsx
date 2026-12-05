@@ -26,6 +26,18 @@ export default function Product() {
     setTouched(false);
   }, [slug]);
 
+  useEffect(() => {
+    if (!product) return;
+    const el = buyRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([e]) => setBarOn(!e.isIntersecting && e.boundingClientRect.top < 0),
+      { threshold: 0 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [slug]);
+
   if (!product) {
     return (
       <div className="wrap page">
@@ -36,17 +48,6 @@ export default function Product() {
       </div>
     );
   }
-
-  useEffect(() => {
-    const el = buyRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(
-      ([e]) => setBarOn(!e.isIntersecting && e.boundingClientRect.top < 0),
-      { threshold: 0 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [product.slug]);
 
   const colour = product.colours[ci];
   const photos = useMemo(
