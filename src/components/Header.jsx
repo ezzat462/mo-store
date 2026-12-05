@@ -12,10 +12,18 @@ const mainLinks = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { count } = useCart();
   const { pathname } = useLocation();
 
   useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -32,7 +40,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="hdr">
+      <header className={scrolled ? "hdr hdr--scrolled" : "hdr"}>
         <div className="hdr__in wrap">
           <Link to="/" className="hdr__logo" aria-label="MO — الصفحة الرئيسية">
             <img src="/img/logo.png" alt="MO" width="1135" height="575" />
