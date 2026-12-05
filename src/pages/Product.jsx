@@ -4,6 +4,119 @@ import { brand, money, whatsappLink } from "../brand.js";
 import { getProduct, categories } from "../catalog.js";
 import { useCart } from "../cart.jsx";
 
+// صورة المنتج بتطير من مكانها لحد أيقونة السلة في الهيدر، وبعدين البادج بينط.
+function flyToCart(imgEl, buttonEl) {
+  try {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cart = document.querySelector(".hdr__cart");
+    if (!cart) return;
+    const vh = window.innerHeight;
+    const vw = window.innerWidth;
+    let from = imgEl?.getBoundingClientRect();
+    const inView =
+      from && from.bottom > 0 && from.top < vh && from.right > 0 && from.left < vw;
+    if (!inView) from = buttonEl?.getBoundingClientRect();
+    if (!from || !from.width) return;
+
+    const to = cart.getBoundingClientRect();
+    const startX = from.left + from.width / 2;
+    const startY = from.top + from.height / 2;
+    const endX = to.left + to.width / 2;
+    const endY = to.top + to.height / 2;
+    const dx = endX - startX;
+    const dy = endY - startY;
+
+    const size = Math.min(from.width, 120);
+    const src = imgEl?.tagName === "IMG" ? imgEl.currentSrc || imgEl.src : "";
+    const clone = src ? document.createElement("img") : document.createElement("div");
+    if (src) clone.src = src;
+    Object.assign(clone.style, {
+      position: "fixed",
+      left: `${startX - size / 2}px`,
+      top: `${startY - size / 2}px`,
+      width: `${size}px`,
+      height: `${size}px`,
+      objectFit: "cover",
+      borderRadius: "14px",
+      background: src ? "" : "var(--accent)",
+      zIndex: 100,
+      pointerEvents: "none",
+      margin: 0,
+      boxShadow: "0 12px 32px rgba(0,0,0,0.25)",
+    });
+    document.body.appendChild(clone);
+
+    const anim = clone.animate(
+      [
+        { transform: "translate(0, 0) scale(1)", opacity: 1, offset: 0 },
+        {
+          transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 90}px) scale(0.45)`,
+          opacity: 0.95,
+          offset: 0.55,
+        },
+        {
+          transform: `translate(${dx}px, ${dy}px) scale(0.08)`,
+          opacity: 0.25,
+          offset: 1,
+        },
+      ],
+      { duration: 750, easing: "cubic-bezier(0.45, 0, 0.2, 1)", fill: "forwards" }
+    );
+    anim.onfinish = () => {
+      clone.remove();
+      const badge = document.querySelector(".hdr__badge");
+      if (badge) {
+        badge.classList.remove("hdr__badge--bump");
+        void badge.offsetWidth;
+        badge.classList.add("hdr__badge--bump");
+      }
+      cart.classList.remove("hdr__cart--wiggle");
+      void cart.offsetWidth;
+      cart.classList.add("hdr__cart--wiggle");
+      setTimeout(() => cart.classList.remove("hdr__cart--wiggle"), 450);
+    };
+  } catch {
+    /* الأنيميشن تجميلي — لو فشل، الإضافة للسلة حصلت خلاص */
+  }
+}
+
+// "+1" بتطلع من الزرار وتختفي لفوق.
+function floatPlusOne(buttonEl) {
+  try {
+    if (!buttonEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    const r = buttonEl.getBoundingClientRect();
+    const el = document.createElement("span");
+    el.textContent = "+1";
+    Object.assign(el.style, {
+      position: "fixed",
+      left: `${r.left + r.width / 2}px`,
+      top: `${r.top - 6}px`,
+      transform: "translate(-50%, 0)",
+      zIndex: 100,
+      pointerEvents: "none",
+      background: "var(--accent)",
+      color: "#fff",
+      fontWeight: 800,
+      fontSize: "14px",
+      padding: "2px 10px",
+      borderRadius: "999px",
+      boxShadow: "0 6px 16px rgba(0,0,0,0.2)",
+    });
+    document.body.appendChild(el);
+    const anim = el.animate(
+      [
+        { transform: "translate(-50%, 0)", opacity: 1 },
+        { transform: "translate(-50%, -46px)", opacity: 0 },
+      ],
+      { duration: 800, easing: "ease-out", fill: "forwards" }
+    );
+    anim.onfinish = () => el.remove();
+  } catch {
+    /* تجميلي */
+  }
+}
+
 export default function Product() {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -16,6 +129,7 @@ export default function Product() {
   const [added, setAdded] = useState(false);
   const [touched, setTouched] = useState(false);
   const buyRef = useRef(null);
+  const imgRef = useRef(null);
   const [barOn, setBarOn] = useState(false);
 
   useEffect(() => {
@@ -62,13 +176,20 @@ export default function Product() {
   const canAdd = !needSize || Boolean(size);
   const catName = categories.find((c) => c.id === product.cat)?.name || "";
 
-  const onAdd = () => {
+  const onAdd = (e) => {
     if (!canAdd) {
       setTouched(true);
       return;
     }
     add(product.slug, colour.id, size || "-", 1);
     setAdded(true);
+    const btn = e?.currentTarget;
+    btn?.animate(
+      [{ transform: "scale(1)" }, { transform: "scale(0.96)" }, { transform: "scale(1)" }],
+      { duration: 220, easing: "ease-out" }
+    );
+    flyToCart(imgRef.current, btn);
+    floatPlusOne(btn);
   };
 
   const ask = whatsappLink(
@@ -90,6 +211,7 @@ export default function Product() {
           <div className="pdp__media">
             <div className="pdp__main">
               <img
+                ref={imgRef}
                 src={photos[shot].src}
                 srcSet={photos[shot].srcset}
                 sizes="(max-width: 860px) 92vw, 520px"
