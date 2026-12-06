@@ -24,7 +24,7 @@ function Reveal() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (typeof IntersectionObserver === "undefined") return;
-    const els = Array.from(document.querySelectorAll("main .sec, main .hero"));
+    const els = Array.from(document.querySelectorAll("main .sec, main .page"));
     els.forEach((el) => el.classList.add("reveal"));
     const io = new IntersectionObserver(
       (entries) => {

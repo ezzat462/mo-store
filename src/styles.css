@@ -1440,6 +1440,143 @@ h3 {
   transform: none;
 }
 
+/* ---------- alive: entrance, ticker, card stagger ---------- */
+
+@keyframes hero-img-in {
+  from {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hdr-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* دخول الهيرو على مراحل: الهيدر، بعدين الصورة، بعدين الكلام */
+.hdr {
+  animation: hdr-in 0.5s ease backwards;
+}
+
+.hero__media {
+  animation: fade-in 0.7s ease backwards;
+}
+
+.hero__media img {
+  animation: hero-img-in 1.15s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+.hero__eyebrow {
+  animation: rise-in 0.55s 0.1s ease backwards;
+}
+
+.hero__h {
+  animation: rise-in 0.55s 0.2s ease backwards;
+}
+
+.hero__sub {
+  animation: rise-in 0.55s 0.3s ease backwards;
+}
+
+.hero__cta {
+  animation: rise-in 0.55s 0.4s ease backwards;
+}
+
+/* شريط متحرك تحت الهيرو */
+.ticker {
+  background: var(--accent);
+  color: #fff;
+  overflow: hidden;
+  padding-block: 9px;
+  animation: rise-in 0.55s 0.5s ease backwards;
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 26s linear infinite;
+}
+
+.ticker__track span {
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+  padding-inline: 8px;
+}
+
+.ticker:hover .ticker__track {
+  animation-play-state: paused;
+}
+
+/* الكروت بتطلع واحدة ورا التانية لما القسم يبان */
+.reveal.in .grid .card {
+  animation: card-in 0.5s ease backwards;
+}
+
+.reveal.in .grid .card:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.reveal.in .grid .card:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.reveal.in .grid .card:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+.reveal.in .grid .card:nth-child(n + 5) {
+  animation-delay: 0.18s;
+}
+
 /* ---------- responsive ---------- */
 
 @media (min-width: 640px) {
@@ -1526,12 +1663,12 @@ h3 {
     grid-template-columns: 1fr minmax(0, 44%);
     gap: 48px;
     align-items: center;
-    padding: 48px 24px 32px;
+    padding: 32px 24px 28px;
   }
 
   .hero__media {
     grid-column: 2;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 2;
     border-radius: 28px;
   }
 
