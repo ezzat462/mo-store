@@ -46,6 +46,19 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="ticker" role="presentation">
+        <div className="ticker__track" dir="ltr">
+          <span>
+            هوديز • سويت شيرت • جاكيتات • سنيكرز • إكسسوارات • اطلب على واتساب •
+            محل MO — الجلاتمة •
+          </span>
+          <span aria-hidden="true">
+            هوديز • سويت شيرت • جاكيتات • سنيكرز • إكسسوارات • اطلب على واتساب •
+            محل MO — الجلاتمة •
+          </span>
+        </div>
+      </div>
+
       <section className="sec">
         <div className="wrap">
           <div className="sec__head">
