@@ -389,72 +389,129 @@ h3 {
   padding-block-start: 18px;
 }
 
-/* ---------- hero ---------- */
+/* ---------- hero: full-bleed photo slideshow, copy overlaid ---------- */
 
 .hero {
+  position: relative;
   background: var(--ink);
-  padding: 22px 18px 8px;
 }
 
 .hero__media {
+  position: relative;
   display: block;
-  border-radius: 24px;
   overflow: hidden;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 5;
   background: var(--paper);
 }
 
-.hero__media img {
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.hero__slide--active {
+  opacity: 1;
+}
+
+.hero__slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 25%;
+}
+
+.hero__slide--active img {
+  animation: hero-zoom 4.5s ease-out;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0.08) 40%,
+    rgba(0, 0, 0, 0.55) 78%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
 }
 
 .hero__copy {
-  padding: 20px 2px 8px;
-}
-
-.hero__eyebrow {
-  display: inline-flex;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent);
-  margin: 0 0 10px;
+  justify-content: flex-end;
+  text-align: center;
+  color: #fff;
+  padding: 24px 20px 52px;
 }
 
-.hero__eyebrow::before {
-  content: "";
-  width: 22px;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 2px;
+.hero__brand {
+  font-size: clamp(64px, 22vw, 120px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: #fff;
+  margin: 0 0 6px;
 }
 
 .hero__h {
-  font-size: clamp(30px, 9vw, 58px);
-  line-height: 1.15;
-  margin-bottom: 12px;
+  font-size: clamp(26px, 7vw, 40px);
+  line-height: 1.2;
+  color: #fff;
+  margin: 0 0 10px;
 }
 
 .hero__sub {
-  color: var(--muted);
-  font-size: 15.5px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
   line-height: 1.65;
   margin: 0 0 20px;
-  max-width: 42ch;
+  max-width: 46ch;
 }
 
 .hero__cta {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  justify-content: center;
 }
 
 .hero__cta .btn {
-  flex: 1 1 46%;
+  flex: 1 1 auto;
+  min-width: 150px;
+  max-width: 220px;
+}
+
+.hero__dots {
+  position: absolute;
+  bottom: 14px;
+  inset-inline: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hero__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+
+.hero__dot--active {
+  width: 24px;
+  border-radius: 4px;
+  background: #fff;
 }
 
 /* ---------- sections ---------- */
@@ -1453,6 +1510,15 @@ h3 {
   }
 }
 
+@keyframes hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -1510,11 +1576,7 @@ h3 {
   animation: fade-in 0.7s ease backwards;
 }
 
-.hero__media img {
-  animation: hero-img-in 1.15s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
-}
-
-.hero__eyebrow {
+.hero__brand {
   animation: rise-in 0.55s 0.1s ease backwards;
 }
 
@@ -1542,7 +1604,7 @@ h3 {
 .ticker__track {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 100s linear infinite;
+  animation: ticker-scroll 80s linear infinite;
 }
 
 .ticker__track span {
@@ -1656,25 +1718,12 @@ h3 {
     height: 26px;
   }
 
-  .hero {
-    max-width: 1180px;
-    margin-inline: auto;
-    display: grid;
-    grid-template-columns: 1fr minmax(0, 44%);
-    gap: 48px;
-    align-items: center;
-    padding: 32px 24px 28px;
-  }
-
   .hero__media {
-    grid-column: 2;
-    aspect-ratio: 3 / 2;
-    border-radius: 28px;
+    aspect-ratio: 16 / 10;
   }
 
   .hero__copy {
-    grid-column: 1;
-    padding: 0;
+    padding: 32px 24px 56px;
   }
 
   .hero__sub {
@@ -1734,12 +1783,6 @@ h3 {
   .sum {
     max-width: 420px;
     margin-inline-start: auto;
-  }
-}
-
-@media (min-width: 1080px) {
-  .hero__copy {
-    padding-inline-start: 24px;
   }
 }
 
