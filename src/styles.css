@@ -1561,12 +1561,6 @@ h3 {
   }
 }
 
-@keyframes ticker-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* دخول الهيرو على مراحل: الهيدر، بعدين الصورة، بعدين الكلام */
 .hdr {
   animation: hdr-in 0.5s ease backwards;
@@ -1592,7 +1586,8 @@ h3 {
   animation: rise-in 0.55s 0.4s ease backwards;
 }
 
-/* شريط متحرك تحت الهيرو */
+/* شريط متحرك تحت الهيرو — الحركة بجافاسكربت (requestAnimationFrame)،
+   كل جملة عنصر مستقل بيتزاح بالبكسل، فمفيش تراك طويل واحد ولا أنيميشن CSS */
 .ticker {
   background: var(--accent);
   color: #fff;
@@ -1601,21 +1596,21 @@ h3 {
   animation: rise-in 0.55s 0.5s ease backwards;
 }
 
-.ticker__track {
-  display: flex;
-  width: max-content;
-  animation: ticker-scroll 80s linear infinite;
+.ticker__track--js {
+  position: relative;
+  height: 20px;
 }
 
-.ticker__track span {
+.ticker__item {
+  position: absolute;
+  top: 0;
+  left: 0;
   white-space: nowrap;
   font-size: 14px;
+  line-height: 20px;
   font-weight: 700;
   padding-inline: 8px;
-}
-
-.ticker:hover .ticker__track {
-  animation-play-state: paused;
+  will-change: transform;
 }
 
 /* الكروت بتطلع واحدة ورا التانية لما القسم يبان */
