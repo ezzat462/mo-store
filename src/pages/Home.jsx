@@ -1,7 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { products, categories } from "../catalog.js";
 import ProductCard from "../components/ProductCard.jsx";
+
+const TICKER_PHRASE =
+  "هوديز • سويت شيرت • جاكيتات • سنيكرز • إكسسوارات • اطلب على واتساب • محل MO — الجلاتمة • ";
+const TICKER_COPIES = 8;
+const TICKER_SPEED = 25; // px per second
 
 const heroSlides = [
   { src: "/img/hero-crew-grey.jpg", alt: "سويت شيرت رمادي — موديل M-2025-203" },
@@ -21,9 +26,53 @@ export default function Home() {
   const featured = products.filter((p) => p.new).slice(0, 4);
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
+  const tickerRef = useRef(null);
+  const tickerHover = useRef(false);
   const reduced =
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // شريط متحرك بجافاسكربت: كل جملة عنصر مستقل بيتزاح بالبكسل،
+  // فالشريط مش معتمد على تراك طويل واحد ولا على أنيميشن CSS.
+  useLayoutEffect(() => {
+    const el = tickerRef.current;
+    if (!el) return;
+    const spans = Array.from(el.querySelectorAll(".ticker__item"));
+    if (!spans.length) return;
+    let w = spans[0].getBoundingClientRect().width || 600;
+    const place = (offset) => {
+      spans.forEach((s, i) => {
+        s.style.transform = `translateX(${i * w - offset}px)`;
+      });
+    };
+    const measure = () => {
+      const nw = spans[0].getBoundingClientRect().width;
+      if (nw > 0) w = nw;
+      place(0);
+    };
+    measure();
+    if (reduced) return; // بدون حركة
+    let raf = 0;
+    let last = performance.now();
+    let offset = 0;
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (!tickerHover.current) {
+        offset = (offset + TICKER_SPEED * dt) % w;
+        place(offset);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    window.addEventListener("resize", measure);
+    if (document.fonts && document.fonts.ready)
+      document.fonts.ready.then(measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", measure);
+    };
+  }, [reduced]);
 
   useEffect(() => {
     if (reduced || paused) return;
@@ -96,18 +145,22 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="ticker" role="presentation">
-        <div className="ticker__track" dir="ltr">
-          <span>
-            هوديز • سويت شيرت • جاكيتات • سنيكرز • إكسسوارات • اطلب على واتساب •
-            محل MO — الجلاتمة • هوديز • سويت شيرت • جاكيتات • سنيكرز • إكسسوارات •
-            اطلب على واتساب • محل MO — الجلاتمة • هوديز • سويت شيرت • جاكيتات •
-            سنيكرز • إكسسوارات • اطلب على واتساب • محل MO — الجلاتمة • هوديز •
-            سويت شيرت • جاكيتات • سنيكرز • إكسسوارات • اطلب على واتساب • محل MO —
-            الجلاتمة • هوديز • سويت شيرت • جاكيتات • سنيكرز • إكسسوارات • اطلب على
-            واتساب • محل MO — الجلاتمة • هوديز • سويت شيرت • جاكيتات • سنيكرز •
-            إكسسوارات • اطلب على واتساب • محل MO — الجلاتمة •
-          </span>
+      <div
+        className="ticker"
+        role="presentation"
+        onMouseEnter={() => {
+          tickerHover.current = true;
+        }}
+        onMouseLeave={() => {
+          tickerHover.current = false;
+        }}
+      >
+        <div className="ticker__track ticker__track--js" ref={tickerRef}>
+          {Array.from({ length: TICKER_COPIES }).map((_, i) => (
+            <span key={i} className="ticker__item" aria-hidden={i > 0}>
+              {TICKER_PHRASE}
+            </span>
+          ))}
         </div>
       </div>
 
